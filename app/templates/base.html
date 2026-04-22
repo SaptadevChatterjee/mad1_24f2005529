@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Portal | Modern Recruitment</title>
+    {# Importing external CSS like Bootstrap first, then my own custom style sheet #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {# The Navbar section is shared across every single page #}
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            {# The logo always links back to the home/index logic #}
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('main.index') }}">
+                <span>PlacementPortal</span>
+            </a>
+            {# Navbar links: Removed 'collapse' classes so they remain visible/stacked without JS #}
+            <div class="navbar-nav-scroll" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if current_user.is_authenticated %}
+                    {# Show the username if they are logged in #}
+                    <li class="nav-item me-lg-3">
+                        <span class="nav-link text-white-50 small">
+                            Logged in as <span class="text-white fw-bold">{{ current_user.username }}</span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm px-4" href="{{ url_for('auth.logout') }}">
+                            Logout
+                        </a>
+                    </li>
+                    {% else %}
+                    {# If logged out, show Login and Register options #}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+                    </li>
+                    {# No JS means no dropdowns, so I'm showing these as two separate buttons #}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.register_student') }}">Join as Student</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-primary btn-sm px-3" href="{{ url_for('auth.register_company') }}">Join as Company</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {# This is the main block where all the other HTML pages (like dashboards) will inject their content #}
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-12">
+                {# Flash messages! These show up briefly if there's a success or error message from Python #}
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} border-0 shadow-sm card mb-4 d-flex align-items-center"
+                    role="alert">
+                    <div>{{ message }}</div>
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                {# This keyword 'block content' is where pages like dash_dash.html actually live #}
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </main>
+
+    {# A simple footer at the bottom #}
+    <footer class="py-4 text-center text-white-50">
+        <div class="container">
+            <p class="small mb-0">&copy; 2026 Placement Portal Application. Built with Flask.</p>
+        </div>
+    </footer>
+
+    {# REMOVED BOOTSTRAP JS BUNDLE AS REQUESTED - NO JAVASCRIPT ALLOWED #}
+</body>
+
+</html>

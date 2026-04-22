@@ -1,0 +1,104 @@
+{# This page allows a company to see everyone who applied to their job drive #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-0 overflow-hidden border-0">
+    <div class="card-header border-0 d-flex justify-content-between align-items-center">
+        <div>
+            {# The title of the job drive so the company knows which list they are looking at #}
+            <h4 class="mb-1 text-white">{{ drive.job_title }}</h4>
+            <div class="text-white-50 small fw-medium">
+                 Manage Candidate Applications
+            </div>
+        </div>
+        {# Back link to the company's main page #}
+        <a href="{{ url_for('main.company_dash') }}" class="btn btn-sm btn-outline-light px-4">
+             Back
+        </a>
+    </div>
+
+    <div class="p-4">
+        <div class="table-responsive">
+            <table class="table align-middle m-0">
+                <thead>
+                    <tr>
+                        <th class="ps-0">Candidate Info</th>
+                        <th>Dept / Portfolio</th>
+                        <th>Submission</th>
+                        <th>Current Status</th>
+                        <th class="text-end pe-0">Management</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# loop through everyone who applied to this drive #}
+                    {% for app in drive.applications %}
+                    <tr>
+                        <td class="ps-0">
+                            {# student name + CV download link if they uploaded a resume #}
+                            <div class="fw-bold text-dark">
+                                {{ app.student.name }}
+                                {% if app.student.resume_path %}
+                                <a href="{{ url_for('main.download_resume', student_id=app.student.id) }}" 
+                                   class="ms-2 badge bg-primary text-decoration-none">
+                                    CV
+                                </a>
+                                {% endif %}
+                            </div>
+                            <div class="small text-muted">{{ app.student.email }}</div>
+                        </td>
+                        <td>
+                            {# Academic background and performance #}
+                            <div class="small text-muted mb-1">{{ app.student.department }}</div>
+                            <div class="badge bg-dark x-small py-1 px-2 border border-secondary">
+                                CGPA: {{ app.student.cgpa or 'N/A' }}
+                            </div>
+                        </td>
+                        <td>
+                            {# When they submitted their application #}
+                            <div class="small text-muted">{{ app.application_date.strftime('%d %b, %y') }}</div>
+                        </td>
+                        <td>
+                            {# Visual badge for the student's progress #}
+                            <span
+                                class="badge {% if app.status == 'Shortlisted' %}bg-info{% elif app.status == 'Selected' %}bg-success{% elif app.status == 'Rejected' %}bg-danger{% else %}bg-secondary text-white-50{% endif %}">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                        <td class="text-end pe-0">
+                            {# link buttons to change the application status - no JS needed for plain links #}
+                            <div class="btn-group gap-2">
+                                {% if app.student.resume_path %}
+                                <a href="{{ url_for('main.download_resume', student_id=app.student.id) }}"
+                                   class="btn btn-sm btn-outline-primary px-3 py-1">
+                                   Resume
+                                </a>
+                                {% endif %}
+                                <a href="{{ url_for('main.update_application_status', id=app.id, status='Shortlisted') }}"
+                                   class="btn btn-sm btn-outline-info px-3 py-1">
+                                   Shortlist
+                                </a>
+                                <a href="{{ url_for('main.update_application_status', id=app.id, status='Selected') }}"
+                                   class="btn btn-sm btn-outline-success px-3 py-1">
+                                   Select
+                                </a>
+                                <a href="{{ url_for('main.update_application_status', id=app.id, status='Rejected') }}"
+                                   class="btn btn-sm btn-outline-danger px-3 py-1">
+                                   Reject
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    {# Message if nobody has applied yet #}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted small">
+                            None
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

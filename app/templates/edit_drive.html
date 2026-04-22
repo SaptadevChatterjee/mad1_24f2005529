@@ -1,0 +1,77 @@
+{# This page allows a company to update a job role they already posted #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-5 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-5">
+                <a href="{{ url_for('main.company_dash') }}"
+                    class="btn btn-outline-light btn-sm me-4">
+                    Back
+                </a>
+                <h3 class="mb-0">Edit Opportunity: {{ drive.job_title }}</h3>
+            </div>
+
+            {# The form fields use 'value' to show the current data from the database #}
+            <form method="POST">
+                <div class="mb-4">
+                    {# Update the role name if needed #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Position Title</label>
+                    <input type="text" name="job_title" class="form-control" required value="{{ drive.job_title }}">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        {# Edit the salary package #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Annual CTC</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3">
+                                
+                            </span>
+                            <input type="text" name="salary" class="form-control border-start-0" value="{{ drive.salary }}">
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        {# Update the work location #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Job Location</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3">
+                                
+                            </span>
+                            <input type="text" name="location" class="form-control border-start-0" value="{{ drive.location }}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    {# Textarea for the long job description #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Detailed Description</label>
+                    <textarea name="job_description" class="form-control" rows="5" required>{{ drive.job_description }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    {# Selection criteria updates #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Eligibility & Selection Criteria</label>
+                    <textarea name="eligibility_criteria" class="form-control" rows="3" required>{{ drive.eligibility_criteria }}</textarea>
+                </div>
+
+                <div class="mb-5">
+                    {# Deadline extension or shortening #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Application Deadline</label>
+                    <input type="date" name="application_deadline" class="form-control" required min="{{ today }}" value="{{ drive.application_deadline.strftime('%Y-%m-%d') if drive.application_deadline else '' }}">
+                </div>
+
+                <div class="d-grid mt-2">
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        Save Changes
+                    </button>
+                    <p class="text-center text-white-50 small mt-3">
+                        Changes will be immediately visible to students if the drive is already approved.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

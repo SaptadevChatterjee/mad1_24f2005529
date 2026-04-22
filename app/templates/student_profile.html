@@ -1,0 +1,62 @@
+{# This page allows students to update their academic details and resume #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-5 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-5">
+                {# Back button to the student dashboard #}
+                <a href="{{ url_for('main.student_dash') }}"
+                    class="btn btn-outline-light btn-sm me-4">
+                    Back
+                </a>
+                <h3 class="mb-0">Edit Your Profile</h3>
+            </div>
+
+            {# Important: enctype="multipart/form-data" is required for file (resume) uploads! #}
+            <form method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        {# Student can change their department if they entered it wrong #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Department / Course</label>
+                        <input type="text" name="department" class="form-control" value="{{ student.department or '' }}" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        {# Keeping the CGPA up to date is crucial for hiring filters #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Current CGPA</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3">
+                                
+                            </span>
+                            <input type="number" step="0.01" name="cgpa" class="form-control border-start-0" value="{{ student.cgpa or '' }}" placeholder="e.g. 8.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    {# The Resume section handles PDF file uploads #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Resume Upload (PDF only)</label>
+                    {% if student.resume_path %}
+                        {# If they already uploaded a resume, we show the filename here #}
+                        <div class="mb-2 small text-info">
+                             Current resume: {{ student.resume_path }}
+                        </div>
+                    {% endif %}
+                    <input type="file" name="resume" class="form-control" accept="application/pdf">
+                    <div class="form-text text-white-50 mt-2">
+                        Upload your latest resume. It will be shared with companies when you apply to their drives.
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    {# This updates the 'Student' table in the database #}
+                    <button type="submit" class="btn btn-primary fw-bold">
+                         Update Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

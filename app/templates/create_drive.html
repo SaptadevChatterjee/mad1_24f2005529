@@ -1,0 +1,86 @@
+{# This page allows a company to post a new job opening #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-5 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-5">
+                <a href="{{ url_for('main.company_dash') }}"
+                    class="btn btn-outline-light btn-sm me-4">
+                    Back
+                </a>
+                <h3 class="mb-0">New Recruitment Opportunity</h3>
+            </div>
+
+            {# This form sends the new drive details to our Python backend #}
+            <form method="POST">
+                <div class="mb-4">
+                    {# The name of the role (e.g. Software Engineer) #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Position Title</label>
+                    <input type="text" name="job_title" class="form-control" required
+                        placeholder="e.g. Senior Backend Developer">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        {# Financial details for the role #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Annual CTC</label>
+                        <div class="input-group">
+                            <span
+                                class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3">
+                                
+                            </span>
+                            <input type="text" name="salary" class="form-control border-start-0"
+                                placeholder="e.g. 12-15 LPA">
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        {# Location (Remote, Local, etc.) #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Job Location</label>
+                        <div class="input-group">
+                            <span
+                                class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3">
+                                
+                            </span>
+                            <input type="text" name="location" class="form-control border-start-0"
+                                placeholder="e.g. Remote / Pune">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    {# What will the student be doing? #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Detailed
+                        Description</label>
+                    <textarea name="job_description" class="form-control" rows="5" required
+                        placeholder="Outline responsibilities, key projects, and tech stack..."></textarea>
+                </div>
+
+                <div class="mb-5">
+                    {# Who is allowed to apply? #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Eligibility & Selection
+                        Criteria</label>
+                    <textarea name="eligibility_criteria" class="form-control" rows="3" required
+                        placeholder="Minimum CGPA, Graduation year, Specific skills required..."></textarea>
+                </div>
+
+                <div class="mb-5">
+                    {# When do we stop accepting students? #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Application Deadline</label>
+                    <input type="date" name="application_deadline" class="form-control" required min="{{ today }}">
+                </div>
+
+                <div class="d-grid mt-2">
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        Post Opportunity for Approval
+                    </button>
+                    <p class="text-center text-white-50 small mt-3">
+                        This drive will be visible to students once approved by the institute admin.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

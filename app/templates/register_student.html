@@ -1,0 +1,74 @@
+{# This page inherits the standard layout from base.html #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm p-5 border-0">
+            <div class="text-center mb-5">
+                {# Heading for new student registration #}
+                <h2 class="fw-bold">Join the Talent Pool</h2>
+                <p class="text-white-50">Create your student profile and start applying</p>
+            </div>
+
+            {# The form tags tell the browser where to send the data (back to the same route via POST) #}
+            <form method="POST">
+                <div class="row">
+                    {# Credential section: Username and Password #}
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Username</label>
+                        <input type="text" name="username" class="form-control" required placeholder="User_ID">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Password</label>
+                        <input type="password" name="password" class="form-control" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    {# Basic identity info #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Full Name</label>
+                    <input type="text" name="name" class="form-control" required placeholder="Your full name">
+                </div>
+
+                <div class="mb-4">
+                    {# We need the email to contact them later #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Academic Email</label>
+                    <input type="email" name="email" class="form-control" required placeholder="email@institute.edu">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        {# Phone number for HR follow-ups #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Mobile Contact</label>
+                        <input type="text" name="contact" class="form-control" placeholder="+91 98765 43210">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        {# Department helps companies filter candidates #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase ls-1">Department</label>
+                        <select name="department" class="form-select border-opacity-25" required>
+                            <option value="" disabled selected>Select Discipline</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    {# Submitting this form triggers the Python code in routes.py #}
+                    <button type="submit" class="btn btn-primary py-3 fw-bold rounded-pill">
+                        Create Account 
+                    </button>
+                    {# Simple link back to login if they already have an account #}
+                    <p class="text-center text-white-50 small mt-4">
+                        Already have an account? <a href="{{ url_for('auth.login') }}"
+                            class="text-primary text-decoration-none fw-bold">Login Here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

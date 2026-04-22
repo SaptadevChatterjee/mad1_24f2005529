@@ -1,0 +1,81 @@
+{# This page sits inside the 'base.html' template #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+            <div>
+                {# Displaying the student's name dynamically #}
+                <h2 class="mb-1">Hello, {{ student.name }}</h2>
+                <p class="text-white-50 mb-0">Explore the latest recruitment drives from our partners.</p>
+            </div>
+            <div class="d-flex gap-2">
+                {# Links to update profile info and see past applications #}
+                <a href="{{ url_for('main.student_profile') }}" class="btn btn-primary px-4 shadow-sm">
+                    Edit Profile
+                </a>
+                <a href="{{ url_for('main.student_history') }}" class="btn btn-outline-light px-4 shadow-sm">
+                    History
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {# Standard Jinja2 loop to show every drive that matches the student's criteria #}
+            {% for drive in available_drives %}
+            <div class="col-xl-6">
+                <div class="card p-4 d-flex flex-column h-100 shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <h5 class="mb-0 text-white fw-bold">{{ drive.job_title }}</h5>
+                                <div class="text-white-50 small">
+                                    {{ drive.company.name }}
+                                </div>
+                            </div>
+                        </div>
+                        {# Decorative badge to show the drive is open #}
+                        <span class="badge bg-success">HIRING</span>
+                    </div>
+
+                    {# Truncated description for a clean look #}
+                    <p class="text-white-75 small mb-4 flex-grow-1">
+                        {{ drive.job_description|truncate(150) }}
+                    </p>
+
+                    {# Info snippets for Package and Location #}
+                    <div class="row g-2 mb-4">
+                        <div class="col-sm-6">
+                            <div class="card bg-dark border-0 p-2">
+                                <div class="text-white-50 x-small text-uppercase fw-bold mb-1">Package</div>
+                                <div class="small fw-medium text-info">{{ drive.salary or 'Confidential' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="card bg-dark border-0 p-2">
+                                <div class="text-white-50 x-small text-uppercase fw-bold mb-1">Location</div>
+                                <div class="small fw-medium text-warning">{{ drive.location or 'Multiple' }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        {# Clicking this runs the 'apply_to_drive' logic in routes.py #}
+                        <a href="{{ url_for('main.apply_to_drive', drive_id=drive.id) }}"
+                            class="btn btn-primary">
+                            Apply for Role 
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            {# If the available_drives list is empty, show this #}
+            <div class="col-12 text-center py-5 card shadow-sm">
+                <p class="text-white-50 mb-0">None</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

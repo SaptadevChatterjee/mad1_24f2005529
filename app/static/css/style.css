@@ -1,0 +1,172 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1d21; /* Solid dark background, easier to understand than gradients */
+    color: #e9ecef;
+    min-height: 100vh;
+}
+
+/* Disable all smooth transitions and animations for a basic student-level look */
+* {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important; /* Prevents any accidental scale/rotate on hover */
+}
+
+/* Simple navbar with a solid background */
+.navbar {
+    background-color: #212529 !important;
+    border-bottom: 2px solid #343a40;
+    padding: 0.8rem 0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #fff !important;
+}
+
+/* Standard card styling with rounded corners */
+.card {
+    background-color: #2b3035;
+    border: 1px solid #495057;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden; /* Ensures contents don't bleed over rounded corners */
+}
+
+.card-header {
+    background-color: #343a40;
+    border-bottom: 1px solid #495057;
+    padding: 1rem 1.5rem;
+}
+
+/* Global text colors for high contrast */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Enhancing muted text visibility on dark background */
+.text-white-50, .text-muted {
+    color: #adb5bd !important;
+}
+
+.text-white-75 {
+    color: #ced4da !important;
+}
+
+/* Simplifed buttons with solid colors */
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: none;
+}
+
+/* Dashboard statistics boxes with high visibility */
+.stats-box {
+    background-color: #2b3035;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    border: 1px solid #495057;
+}
+
+.stats-box h2 {
+    color: #4dabf7; /* Brighter blue for numbers */
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.stats-box .text-white-50 {
+    color: #ced4da !important;
+}
+
+/* Form styling and input groups with rounded corners */
+.form-control, .form-select {
+    background-color: #2b3035;
+    border: 1px solid #495057;
+    color: #fff !important;
+    border-radius: 0.4rem;
+}
+
+/* Ensure form fields stay dark when clicked/focused, so white text is always visible */
+.form-control:focus, .form-select:focus {
+    background-color: #2b3035 !important;
+    color: #fff !important;
+    border-color: #4dabf7 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.input-group {
+    border-radius: 0.5rem !important;
+    overflow: hidden;
+    border: 1px solid #495057;
+    background-color: #2b3035;
+}
+
+.input-group .form-control, 
+.input-group .btn,
+.input-group .input-group-text {
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.input-group-text {
+    background-color: #343a40 !important;
+    color: #e9ecef !important;
+}
+
+/* Clean table styling with rounded containers */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #495057;
+    background-color: #2b3035;
+    margin-bottom: 1.5rem;
+}
+
+.table {
+    color: #e9ecef;
+    margin-bottom: 0;
+    background-color: #2b3035 !important;
+}
+
+.table thead th {
+    background-color: #343a40 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #495057;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 1.2rem 1rem;
+}
+
+.table td {
+    border-top: 1px solid #343a40;
+    padding: 1.2rem 1rem;
+    vertical-align: middle;
+}
+
+/* Badge colors for clear status visibility */
+.badge {
+    padding: 0.5em 1em;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Ensure placeholder text is readable */
+::placeholder {
+    color: #6c757d !important;
+    opacity: 1;
+}
+
+/* Custom utility for extra small text */
+.x-small {
+    font-size: 0.7rem;
+}

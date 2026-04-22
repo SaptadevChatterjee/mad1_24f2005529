@@ -1,0 +1,70 @@
+{# Linking this child page to the base.html parent template #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm p-5 border-0">
+            <div class="text-center mb-5">
+                {# Heading for company registration page #}
+                <h2 class="fw-bold">Partner with Us</h2>
+                <p class="text-white-50">Register your organization to hire top talent</p>
+            </div>
+
+            {# This form handles the POST request for company creation #}
+            <form method="POST">
+                <div class="row">
+                    {# Every company needs a username and password to manage their drives #}
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Admin Username</label>
+                        <input type="text" name="username" class="form-control" required placeholder="HR_Lead_01">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Portal
+                            Password</label>
+                        <input type="password" name="password" class="form-control" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    {# The official name of the hiring company #}
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Company Full Name</label>
+                    <input type="text" name="name" class="form-control" required
+                        placeholder="Global Tech Innovations Inc.">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        {# HR details so the institute knows who to talk to #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">HR Point of
+                            Contact</label>
+                        <input type="text" name="hr_contact" class="form-control" required placeholder="Name / Phone">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        {# Link to their official site for student research #}
+                        <label class="form-label text-white-50 small fw-bold text-uppercase">Company
+                            Website</label>
+                        <input type="url" name="website" class="form-control" placeholder="https://www.company.com">
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    {# Button to submit the application for Admin review #}
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        Submit Registration
+                    </button>
+                    {# We inform the company that they won't get immediate access #}
+                    <p class="text-center text-white-50 small mt-4">
+                         Your request will be reviewed by the Institute Admin
+                        within 24 hours.
+                    </p>
+                    <div class="text-center">
+                        <p class="text-white-50 small">Already registered? <a href="{{ url_for('auth.login') }}"
+                                class="text-primary text-decoration-none fw-bold">Login</a></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

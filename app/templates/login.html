@@ -1,0 +1,59 @@
+{# This tells Flask that this page belongs inside the 'base.html' layout #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-lg-5">
+    <div class="col-md-6 col-lg-5 col-xl-4 py-5">
+        {# Using standard card styling for a clean look #}
+        <div class="card shadow-sm p-4 border-0">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Welcome Back</h2>
+                <p class="text-white-50">Log in to manage your placement journey</p>
+            </div>
+
+            {# This form sends the data back to the same URL using the 'POST' method #}
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3 small fw-bold">
+                            @
+                        </span>
+                        {# The 'name' attribute here MUST match the code in routes.py #}
+                        <input type="text" name="username" class="form-control border-start-0" required
+                            placeholder="Enter username">
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="form-label text-white-50 small fw-bold text-uppercase">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-end-0 border-secondary text-white-50 px-3 small fw-bold">
+                            *
+                        </span>
+                        {# password type hides the characters as you type #}
+                        <input type="password" name="password" class="form-control border-start-0" required
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    {# The submit button triggers the form submission #}
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        Login to Portal
+                    </button>
+                    <div class="text-center mt-4">
+                        {# Helpful links for new users #}
+                        <p class="text-white-50 small">New to the portal? <br class="d-md-none">
+                            Register as <a href="{{ url_for('auth.register_student') }}"
+                                class="text-primary text-decoration-none fw-bold">Student</a>
+                            or <a href="{{ url_for('auth.register_company') }}"
+                                class="text-primary text-decoration-none fw-bold">Company</a>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

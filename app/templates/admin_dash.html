@@ -1,0 +1,298 @@
+{# Inherit the layout (navbar, footer, CSS) from base.html #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Administrator Portal</h2>
+    {# Link to the history page where all past placement data is stored #}
+    <a href="{{ url_for('main.admin_history') }}" class="btn btn-primary px-4">
+        Global Placement History
+    </a>
+</div>
+
+{# --- STATISTICS CARDS --- #}
+<div class="row g-4 mb-5">
+    {# Each card shows a count from the 'stats' dictionary I passed from routes.py #}
+    <div class="col-md-6 col-xl-3">
+        <div class="stats-box h-100">
+            <h2>{{ stats.students }}</h2>
+            <div class="text-white-50 small text-uppercase fw-bold">Active Students</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stats-box h-100">
+            <h2>{{ stats.companies }}</h2>
+            <div class="text-white-50 small text-uppercase fw-bold">Partnerships</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stats-box h-100">
+            <h2>{{ stats.drives }}</h2>
+            <div class="text-white-50 small text-uppercase fw-bold">Live Drives</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stats-box h-100">
+            <h2>{{ stats.applications }}</h2>
+            <div class="text-white-50 small text-uppercase fw-bold">Applications</div>
+        </div>
+    </div>
+</div>
+
+{# --- PENDING APPROVALS SECTION --- #}
+<div class="row g-4 mb-5">
+    {# Left side: Companies waiting for registration approval #}
+    <div class="col-lg-6">
+        <div class="card p-4 h-100 shadow-sm">
+            <div class="d-flex align-items-center mb-4">
+                <h4 class="mb-0">Company Approvals</h4>
+            </div>
+            {# Only show the table if there actually are pending companies #}
+            {% if pending_companies %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for company in pending_companies %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold">{{ company.name }}</div>
+                                <a href="{{ company.website }}" target="_blank" class="text-white-50 small">
+                                     {{ company.website|truncate(30) }}
+                                </a>
+                            </td>
+                            <td>
+                                <div class="btn-group gap-2">
+                                    <a href="{{ url_for('main.admin_company_action', id=company.id, action='approve') }}"
+                                        class="btn btn-sm btn-success rounded-3 px-3">
+                                        Approve
+                                    </a>
+                                    <a href="{{ url_for('main.admin_company_action', id=company.id, action='reject') }}"
+                                        class="btn btn-sm btn-danger rounded-3 px-3">
+                                        Reject
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            {# Empty state message if nothing is pending #}
+            <div class="text-center py-4 text-white-50">
+                
+                None
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Right side: Job Drives waiting for admin to say OK #}
+    <div class="col-lg-6">
+        <div class="card p-4 h-100 shadow-sm">
+            <div class="d-flex align-items-center mb-4">
+                
+                <h4 class="mb-0">Drive Approvals</h4>
+            </div>
+            {% if pending_drives %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Position / Company</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for drive in pending_drives %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-primary">{{ drive.job_title }}</div>
+                                <div class="small text-white-50">{{ drive.company.name }}</div>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('main.admin_approve_drive', id=drive.id) }}"
+                                    class="btn btn-sm btn-primary px-3 rounded-pill">
+                                     Approve
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4 text-white-50">
+                
+                None
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{# --- USER DIRECTORY & SEARCH --- #}
+<div class="row">
+    <div class="col-12">
+        <div class="card p-4 shadow-sm">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="d-flex align-items-center">
+                    
+                    <h4 class="mb-0">User Directory</h4>
+                </div>
+                {# The Search Bar: It uses GET so the search query 'q' ends up in the URL #}
+                <form method="GET" action="{{ url_for('main.admin_dash') }}" class="d-flex">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 border-white border-opacity-10 text-white-50">
+                            
+                        </span>
+                        <input type="text" name="q" class="form-control border-start-0 border-end-0" placeholder="Search name or ID..." value="{{ search_query }}">
+                        <button class="btn btn-outline-light border-white border-opacity-10" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+            
+            <h5 class="mt-4 mb-3 text-white-50">Registered Students</h5>
+            <div class="table-responsive mb-5">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Student Details</th>
+                            <th>Course / ID</th>
+                            <th>Account Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# Loop through every student passed from Python #}
+                        {% for s in students %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">{{ s.name }}</div>
+                                <div class="small text-muted">{{ s.email }}</div>
+                            </td>
+                            <td>
+                                <div class="badge bg-secondary mb-1">ID: {{ s.id }}</div>
+                                <div class="small">{{ s.department }}</div>
+                            </td>
+                            <td>
+                                {# Color-coded badges for active vs blacklisted status #}
+                                {% if s.user.is_active %}
+                                <span class="badge bg-success">
+                                     Active
+                                </span>
+                                {% else %}
+                                <span class="badge bg-danger">
+                                     Blacklisted
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group gap-2">
+                                    {% if s.user.is_active %}
+                                    <a href="{{ url_for('main.admin_blacklist_student', id=s.id) }}"
+                                        class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                                        Block
+                                    </a>
+                                    {% else %}
+                                    <button class="btn btn-sm btn-secondary rounded-pill px-3 disabled">
+                                        Blocked
+                                    </button>
+                                    {% endif %}
+                                    <a href="{{ url_for('main.admin_delete_student', id=s.id) }}"
+                                        class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        {# If the search returned nothing, show this message #}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted small">No students found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h5 class="mb-3 text-white-50">Registered Companies</h5>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Company Details</th>
+                            <th>Contact / Website</th>
+                            <th>Account Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in companies %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">{{ c.name }}</div>
+                                <div class="small text-muted">Requested by: {{ c.user.username }}</div>
+                            </td>
+                            <td>
+                                <div class="small">{{ c.hr_contact }}</div>
+                                <a href="{{ c.website }}" target="_blank" class="text-muted small">
+                                     Link
+                                </a>
+                            </td>
+                            <td>
+                                {% if c.is_approved %}
+                                    {% if c.user.is_active %}
+                                    <span class="badge bg-success">
+                                         Active
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                         Blacklisted
+                                    </span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">
+                                        Pending Approval
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group gap-2">
+                                    {% if c.is_approved %}
+                                        {% if c.user.is_active %}
+                                        <a href="{{ url_for('main.admin_company_action', id=c.id, action='blacklist') }}"
+                                            class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                                             Block
+                                        </a>
+                                        {% else %}
+                                        <button class="btn btn-sm btn-secondary rounded-pill px-3 disabled">
+                                            Blocked
+                                        </button>
+                                        {% endif %}
+                                    {% endif %}
+                                    <a href="{{ url_for('main.admin_delete_company', id=c.id) }}"
+                                        class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                         Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted small">No companies found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

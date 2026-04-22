@@ -1,0 +1,117 @@
+{# This page uses the common 'base.html' layout #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    {# Left column: Company Profile Sidebar #}
+    <div class="col-lg-4">
+        <div class="card p-4 h-100 shadow-sm border-0">
+            <div class="text-center mb-4">
+                {# Company header simplified - just the name #}
+                <h3>{{ company.name }}</h3>
+                <a href="{{ company.website }}" target="_blank" class="text-white-50 small">
+                    Official Website
+                </a>
+            </div>
+
+            <div class="mt-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div>
+                        <div class="text-white-50 x-small text-uppercase fw-bold">HR Contact</div>
+                        <div class="fw-medium">{{ company.hr_contact }}</div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="text-white-50 x-small text-uppercase fw-bold mb-2">About Company</div>
+                    <p class="small text-white-75">{{ company.description or 'Innovative tech solutions for the future.' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Right column: List of Placement Drives #}
+    <div class="col-lg-8">
+        <div class="card p-0 overflow-hidden shadow-sm border-0">
+            <div
+                class="p-4 d-flex justify-content-between align-items-center border-bottom border-secondary">
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">Placement Drives</h4>
+                </div>
+                {# Button to trigger the 'create_drive' route #}
+                <a href="{{ url_for('main.create_drive') }}" class="btn btn-primary btn-sm px-4">
+                    Create Drive
+                </a>
+            </div>
+
+            <div class="p-4">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Role / Position</th>
+                                <th>Approval Status</th>
+                                <th>Applicants</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {# Loop through every job drive this company has created #}
+                            {% for drive in drives %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">{{ drive.job_title }}</div>
+                                    <div class="x-small text-white-50">Added {{ drive.created_at.strftime('%b %d, %Y') }}</div>
+                                </td>
+                                <td>
+                                    {# Logic to show different colored badges based on the drive's status #}
+                                    {% if drive.status == 'Approved' %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% elif drive.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Closed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {# Show how many students have applied to this specific drive #}
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-dark text-white rounded-pill px-3 py-1 small">
+                                             {{ drive.applications|length }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group gap-2">
+                                        {# Review button to see the list of applicants #}
+                                        <a href="{{ url_for('main.view_drive_applications', id=drive.id) }}"
+                                            class="btn btn-sm btn-primary px-3" title="Review Applications">
+                                            Review
+                                        </a>
+                                        {# Only show Edit and Close buttons if the drive is not already closed #}
+                                        {% if drive.status != 'Closed' %}
+                                        <a href="{{ url_for('main.edit_drive', id=drive.id) }}"
+                                            class="btn btn-sm btn-primary px-3" title="Edit Drive">
+                                            Edit
+                                        </a>
+                                        <a href="{{ url_for('main.close_drive', id=drive.id) }}"
+                                            class="btn btn-sm btn-warning px-3 text-dark" title="Close Drive">
+                                            Close
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted small">No drives posted yet.</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

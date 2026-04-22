@@ -1,0 +1,70 @@
+{# This page lets students look back at all the jobs they applied for #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm overflow-hidden border-0">
+    <div class="card-header border-0 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <h4 class="mb-0">Placement History</h4>
+        </div>
+        {# Link back to the main student dashboard #}
+        <a href="{{ url_for('main.student_dash') }}" class="btn btn-sm btn-outline-light px-4">
+            Dashboard
+        </a>
+    </div>
+
+    <div class="p-4">
+        <div class="table-responsive">
+            <table class="table align-middle m-0">
+                <thead>
+                    <tr>
+                        {# Defining the columns for the history table #}
+                        <th class="ps-0">Job / Company</th>
+                        <th>Applied On</th>
+                        <th>Selection Status</th>
+                        <th>Institute Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# Loop through all applications linked to this specific student #}
+                    {% for app in student.applications %}
+                    <tr>
+                        <td class="ps-0">
+                            {# job title and the company name #}
+                            <div class="fw-bold text-dark">{{ app.drive.job_title }}</div>
+                            <div class="small text-muted">{{ app.drive.company.name }}</div>
+                        </td>
+                        <td>
+                            {# date the student submitted the application #}
+                            <div class="small text-muted">
+                                {{ app.application_date.strftime('%B %d, %Y') }}
+                            </div>
+                        </td>
+                        <td>
+                            {# Status badge: Selected, Rejected, etc. #}
+                            <span
+                                class="badge {% if app.status == 'Shortlisted' %}bg-info{% elif app.status == 'Selected' %}bg-success{% elif app.status == 'Rejected' %}bg-danger{% else %}bg-secondary{% endif %} px-3 py-2">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {# optional note from the company or admin #}
+                            <div class="text-muted small italic">
+                                {{ app.remark or 'Pending verification' }}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    {# shown when the student hasn't applied to anything yet #}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted small">
+                            None
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
